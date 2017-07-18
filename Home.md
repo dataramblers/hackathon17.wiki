@@ -2,14 +2,19 @@
 
 ## Vision
 
-**Distributed Low-Latency Data Analysis**
+Key words:
 
-**Interactive Data-Processing Queries**
+* Distributed Low-Latency Data Analysis
+* Interactive Data-Processing Queries
+
+Description:
 
 * Wir möchten interaktive data-processing queries erstellen / möchten
   die Möglichkeit anbieten, interaktiv data-processing patterns zu
   erforschen
 * Dazu nutzen wir Zeppelin (Jupyter?)
+  * ist interaktiv, zum kleinschrittigen Ausprobieren
+  * visualisiert die Query-Ergebnisse
 * Basis der queries ist die "data-processing infrastructure" von
   swissbib. Diese basiert auf streaming Technologien (Flink, Spark) 
 
@@ -18,27 +23,46 @@
 ### Swissbib bibliographical data
 
 * [MARC21 XML Format](https://en.wikipedia.org/wiki/MARC_standards)
-* stored in Mongo DB?
+* stored in Mongo DB? (Rohdatenexport, Formate)
 * CBS?
+* SRU-Schnittstelle
+
+### Open access data (Dominique)
+
+* ... (?)
+* 50'000 entries (?)
+* elastic search index
+* crossrefs -> REST API
 
 ### To be linked with other data... With which data...?
 
 ## Use Cases (to be decided around July 10)
 
-### a) Unique holdings (Fallback)
+### Unique holdings (Fallback)
 
 As a library, I want to know which of my holdings are nowhere else to be found. For example, for prioritizing which of our holdings should be digitized most urgently.
 
-### b) Copyright information
+### Profile of holdings (Bestandsprofile)
+
+13.07., Silvia
+
+As a librarian, I want to know what is special about the holdings of some library/institution. E.g., ... (?)
+
+(any more details about this use case?)
+
+### Enriching a set of data about open access publications
+
+13.07., Dominique
+
+I want to add missing data to a set of open access publication data. E.g., I want to add the correct DOIs, I want to identify persons and match information from DBpedia, VIAF.
+
+### Copyright information
 
 As a researcher/artist/editor/..., I want to know whether a text has copyright restrictions or not.
 
-### c) Automated subject cataloging (Sacherschliessung)
+### Automated subject cataloging (Sacherschliessung)
 
 ??
-
-### d) ...?
-
 
 ## Tools
 
@@ -52,7 +76,7 @@ Turntable that channels data from different producers to different consumers. E.
 
 ### Spark and Flink
 
-Big data framework. Streaming technology. Links several data sets. Transforms, aggregates data.
+Big data framework. Streaming technology. Links several data sets. Transforms data. Aggregates data (how many records with property xy?) Typical use case: Complex Event Processing (CEP), e.g. recognizing atypical event patterns in a huge VPN infrastructure.
 
 * https://stackoverflow.com/questions/28082581/what-is-the-difference-between-apache-spark-and-apache-flink
 * [Wikipedia: Apache Spark](https://de.wikipedia.org/wiki/Apache_Spark)
@@ -84,13 +108,13 @@ Three main parts:
 * **Morph (Metamorph)** "is a data flow-oriented language for transforming semi-structured data. Its declarative style facilitates communication between programmers and domain experts. It is both format-agnostic and extendable." ([Böhme et.al. 2015](http://dlib.org/dlib/may15/boehme/05boehme.html))
 * **Flux**: scripting language to easily build and run processing pipelines. No Java programming is necessary, just a command line.
 
-What is special about Metamorp?
+What is special about Metamorph?
 
 * Declarative approach, but no parallel processing, not for huge datasets.
   * "Metamorph uses the flow paradigm to enable declarative definition of transformations. It does not use the flow paradigm to enable parallelism. [...] The parallelism aspect of flow languages is not shared by Metamorph. Furthermore, Metamorph operates on rather small, self-contained data records (see also Section 3.2). For these reasons, there is no necessity to execute elements of the flow in parallel as parallelism may easily be achieved by splitting the input data along record boundaries and running several Metamorph instances in parallel." ([Böhme et.al. 2015](http://dlib.org/dlib/may15/boehme/05boehme.html))
   * Is this the reason why we want to use Kafka and Spark/Flink in addition to Metamorph? To facilitate parallel processing, working with huge data sets, and with data sets from different sources?
 
-Details:
+More info:
 
 * Um Metafacture lokal benutzen zu können, benötigst du den
  metafacture-runner
@@ -160,6 +184,7 @@ Kibana visualizes Elastic Search.
 * Poster artist (can last year's poster be topped at all?)
 * Documentation enthusiast (web presentation on hackathon web site)
 * Interdisciplinary scrutinizer?
+* If we want to analyze profiles, patterns or anything the like - do we need some statistics expert?
 
 ## Next prep steps
 
@@ -168,7 +193,7 @@ Kibana visualizes Elastic Search.
     * Deciding about use case
     * Deciding about publication platform (e.g. these notes)
     * Further enhancements on these notes
-* Getting tool setup running locally
+* Getting tool setup running locally (using Docker?)
 * Setting up central tools and data host
 * Testing PC setups
 * Everybody: Getting familiar with Zeppelin usage details
