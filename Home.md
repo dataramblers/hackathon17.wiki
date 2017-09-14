@@ -177,6 +177,7 @@ Benutzung (aus AnwenderInnensicht):
  nicht mehr ganz aktuell, sollte dir aber schon einige Arbeit ersparen.
     * Die neuen Flux commands, welche die Swissbib-Extensions mitbringen,
  sind im README.md des Repositories beschrieben. 
+    * Java API von Metafacture, über die wir von Zeppelin aus auf die Daten zugreifen wollen. Metafacture-Java-Beispiel mit dieser API: https://github.com/hbz/metafacture-java-examples
 
 ### Elastic Search and Kibana
 
