@@ -184,6 +184,41 @@ Kibana visualizes Elastic Search.
 
 * [https://www.elastic.co/]
 
+#### About Analyzers in Elasticsearch:
+
+- Analyzers dienen dazu, Text in einzelne Fragmente (Tokens)
+aufzuteilen, diese möglicherweise noch weiter zu bearbeiten (Filter) und
+schliesslich dem sog. invertierten Index hinzuzufügen. Invertiert
+deshalb, weil nicht ein Index der Tokens pro Dokument erzeugt wird,
+sondern umgekehrt ein Index der Dokumente pro Token.
+- Analyzers werden demzufolge nur auf den Datentyp text angewendet
+(daneben gibt es in ES noch eine Reihe weiterer Datentypen)
+- Ein Analyzer besteht aus einer Kombination verschiedenen Typen von
+Filtern und Tokenizers:
+    - 0-n Character Filters, welche einzelne Zeichen im Text
+löschen oder ersetzen oder auch neue Zeichen hinzufügen
+    - Ein Tokenizer, welcher den Text in einzelne Fragmente
+(Tokens) aufteilt, beispielsweise immer entlang von Leerzeichen
+    - 0-n Token Filters, welche die einzelnen Tokens weiter
+bearbeiten (bspw. alle Gross- in Kleinbuchstaben umwandelt)
+- Es gibt in Elasticsearch eine Reihe von Analyzers, die bereits eine
+fertig konfigurierte Kombination aus den erwähnten Filtern/Tokenizers
+anbieten. Daneben gibt es aber auch die Möglichkeit, sich einen
+eigenen Analyzer zu bauen.
+
+Ressourcen:
+- Analyzers generell: https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-analyzers.html
+- Character Filters: https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-charfilters.html
+- Tokenizers: https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-tokenizers.html
+- Token Filters: https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-tokenfilters.html
+
+Interessant ist natürlich auch, wie die Analyzers in das Mapping
+eingebunden werden können: https://www.elastic.co/guide/en/elasticsearch/reference/current/analyzer.html
+
+Für eine kurze Vorbereitung macht es keinen Sinn, wenn man sich jeden einzelnen Filter /
+Tokenizer im Detail anschaut, sondern sich einen generellen Überblick über die Möglichkeiten zur
+Filterung und Tokenisierung verschafft. 
+
 ## Team
 
 * Library/bibliography specialist (MARC 21, GND, RVK, CBS clustering...)
