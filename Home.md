@@ -27,14 +27,23 @@ Description:
 * CBS?
 * SRU-Schnittstelle
 
-### Open access data (Dominique)
+### edoc Basel data
 
-* ... (?)
+* http://www.ub.unibas.ch/ub-hauptbibliothek/dienstleistungen/publizieren/edoc/
+* open access publications
 * 50'000 entries (?)
 * elastic search index
-* crossrefs -> REST API
 
-### To be linked with other data... With which data...?
+A similar case? edocs by BBAW (Berlin-Brandenburgische Akademie der Wissenschaften):
+* http://www.bbaw.de/telota/projekte/edoc-server
+* http://www.bbaw.de//telota/projekte/edoc-hilfe.pdf
+* http://www.openarchives.org/pmh/
+
+### crossref data
+
+* https://www.crossref.org/
+* provides about 90 Mio data sets
+* For our project, we are interested in the DOIs
 
 ## Use Cases (to be decided around July 10)
 
