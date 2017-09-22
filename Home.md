@@ -2,6 +2,8 @@
 
 ## Vision
 
+Wie können wir in möglichst kurzer Zeit (möglichst in Echtzeit) Ad-hoc-Analysen und -Transformationen auf grosse Mengen von (Meta-)Daten machen und den Workflow bei Bedarf mit möglichst wenig technischem Hintergrundwissen umstellen?
+
 Key words:
 
 * Distributed Low-Latency Data Analysis
